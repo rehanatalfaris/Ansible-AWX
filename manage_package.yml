@@ -1,0 +1,9 @@
+---
+- name: Self-Service Package Manager
+  hosts: all
+  become: true
+  tasks:
+    - name: Ensure package is in desired state
+      ansible.builtin.package:
+        name: "{{ pkg_name }}"
+        state: "{{ pkg_state }}"
