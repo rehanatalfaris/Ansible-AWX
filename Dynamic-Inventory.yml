@@ -16,7 +16,7 @@ all:
         ubuntu-node:
           ansible_host: 172.16.0.40
           ansible_user: ubuntu
-      Kalifamily:
+    Kalifamily:
       hosts:
         kali-vbox:
           ansible_host: 172.16.0.60
