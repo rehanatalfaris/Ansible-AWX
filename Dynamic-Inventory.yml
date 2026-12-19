@@ -1,0 +1,23 @@
+all:
+  children:
+    rhel_family:
+      hosts:
+        rhel-node:
+          ansible_host: 172.16.0.10
+          ansible_user: redhat
+        rocky-control:
+          ansible_host: 172.16.0.20
+          ansible_user: rocky
+    ubuntu_family:
+      hosts:
+        ubuntu-vbox:
+          ansible_host: 172.16.0.30
+          ansible_user: vboxuser
+        ubuntu-node:
+          ansible_host: 172.16.0.40
+          ansible_user: ubuntu
+      Kalifamily:
+      hosts:
+        kali-vbox:
+          ansible_host: 172.16.0.60
+          ansible_user: kali
