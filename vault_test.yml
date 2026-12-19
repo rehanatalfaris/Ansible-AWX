@@ -1,0 +1,10 @@
+---
+- name: Test Ansible Vault Decryption in AWX
+  hosts: all
+  gather_facts: false
+  vars_files:
+    - secrets.yml
+  tasks:
+    - name: Verify decrypted secret is loaded
+      ansible.builtin.debug:
+        msg: "Successfully decrypted token for {{ inventory_hostname }}! Length is {{ secret_api_token | length }} characters."
