@@ -1,0 +1,34 @@
+---
+- name: Manage AWX Configuration as Code (GitOps)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  collections:
+    - awx.awx
+  tasks:
+    - name: Create an inventory via Code
+      awx.awx.inventory:
+        name: "GitOps Managed Inventory"
+        description: "Created automatically by awx.awx CaC playbook"
+        organization: "Default"
+        state: present
+
+    - name: Add a host to the GitOps inventory
+      awx.awx.host:
+        name: "rocky-control"
+        inventory: "GitOps Managed Inventory"
+        variables:
+          ansible_host: "172.16.0.20"
+          ansible_user: "rocky"
+        state: present
+
+    - name: Create a Job Template via Code
+      awx.awx.job_template:
+        name: "GitOps Auto-Created Template"
+        inventory: "GitOps Managed Inventory"
+        project: "Git Hub"
+        playbook: "vault_test.yml"
+        credentials:
+          - "Lab SSH Key"
+          - "Lab Vault Password"
+        state: present
