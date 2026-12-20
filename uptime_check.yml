@@ -1,0 +1,12 @@
+---
+- name: Check Server Uptime
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Run uptime command
+      ansible.builtin.command: uptime
+      register: uptime_out
+
+    - name: Print server uptime
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} -> {{ uptime_out.stdout }}"
