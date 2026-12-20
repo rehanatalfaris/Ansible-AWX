@@ -30,5 +30,5 @@
         playbook: "vault_test.yml"
         credentials:
           - "Lab SSH Key"
-          - "Lab Vault Password"
+          - "Lab Vault Password GitHub"
         state: present
