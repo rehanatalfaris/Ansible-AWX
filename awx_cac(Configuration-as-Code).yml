@@ -33,8 +33,6 @@
           - "Lab Vault Password GitHub"
         state: present
 
-
-
     - name: Create Uptime Check Template via Code
       awx.awx.job_template:
         name: "GitOps Uptime Check"
